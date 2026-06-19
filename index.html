@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bureau du Shérif de Valentine</title>
+<style>
+body{margin:0;background:#d8c8a5;color:#2b1d12;font-family:Georgia,serif}
+header{background:#4a2d17;color:#f3e7c9;padding:25px;text-align:center;border-bottom:4px solid #8b6a42}
+aside{position:fixed;left:0;top:0;bottom:0;width:220px;background:#5a3820;padding-top:120px}
+aside a{display:block;color:#f3e7c9;padding:12px;text-decoration:none}
+aside a:hover{background:#765034}
+main{margin-left:220px;padding:20px}
+.panel{background:#efe3c3;border:2px solid #8b6a42;padding:15px;margin-bottom:15px;box-shadow:2px 2px 5px rgba(0,0,0,.2)}
+.wanted{border-left:8px solid #7a1d1d}
+.stamp{float:right;background:#8b0000;color:white;padding:4px 8px;transform:rotate(-8deg)}
+.hidden{display:none}
+input,textarea,button{padding:8px;margin:5px}
+button{cursor:pointer}
+h2{border-bottom:2px solid #8b6a42}
+</style>
+</head>
+<body>
+<header>
+<h1>BUREAU DU SHÉRIF DE VALENTINE</h1>
+<p>Comté du New Hanover — Registre Officiel — Année 1900</p>
+</header>
+
+<aside>
+<a href="#dashboard">Tableau de bord</a>
+<a href="#wanted">Avis de recherche</a>
+<a href="#cases">Enquêtes</a>
+<a href="#complaints">Plaintes</a>
+<a href="#gangs">Groupes criminels</a>
+<a href="#archives">Archives</a>
+<a href="#admin">Administration</a>
+</aside>
+
+<main>
+<section id="dashboard" class="panel">
+<h2>Tableau de bord</h2>
+<p><b>Shérif :</b> Marshall Davies</p>
+<p>Affaires ouvertes : 12</p>
+<p>Suspects recherchés : 7</p>
+<p>Dernière alerte : Vol de bétail signalé au nord de Valentine.</p>
+</section>
+
+<section id="wanted">
+<h2>Avis de recherche</h2>
+<div class="panel wanted"><span class="stamp">WANTED</span><h3>Elias Crowe</h3><p>Braquage de banque. Prime : 500 $.</p></div>
+<div class="panel wanted"><span class="stamp">WANTED</span><h3>Sarah "Red" Mallory</h3><p>Vols de diligence. Prime : 350 $.</p></div>
+</section>
+
+<section id="cases">
+<h2>Enquêtes en cours</h2>
+<div id="caseList">
+<div class="panel"><h3>Dossier NH-1900-014</h3><p>Disparition d'un marchand entre Valentine et Emerald Ranch.</p></div>
+<div class="panel"><h3>Dossier NH-1900-021</h3><p>Attaque nocturne d'une ferme isolée.</p></div>
+</div>
+</section>
+
+<section id="complaints">
+<h2>Dépôts de plainte</h2>
+<div class="panel">John Miller signale le vol de trois chevaux.</div>
+<div class="panel">Mary Thompson déclare des coups de feu près de la rivière Dakota.</div>
+</section>
+
+<section id="gangs">
+<h2>Groupes criminels connus</h2>
+<div class="panel"><h3>Les O'Driscoll</h3><p>Présence importante dans les forêts du nord.</p></div>
+<div class="panel"><h3>Les Raiders de Lemoyne</h3><p>Contrebande et intimidation.</p></div>
+</section>
+
+<section id="archives">
+<h2>Archives classées</h2>
+<div class="panel">Affaire NH-1899-088 — Résolue.</div>
+<div class="panel">Affaire NH-1898-041 — Classée sans suite.</div>
+</section>
+
+<section id="admin" class="panel">
+<h2>Administration</h2>
+<input id="pwd" type="password" placeholder="Mot de passe">
+<button onclick="login()">Connexion</button>
+
+<div id="adminPanel" class="hidden">
+<h3>Créer un dossier</h3>
+<input id="titre" placeholder="Numéro/Titre du dossier"><br>
+<textarea id="desc" placeholder="Description"></textarea><br>
+<button onclick="addCase()">Ajouter au registre</button>
+</div>
+</section>
+</main>
+
+<script>
+function login(){
+ if(document.getElementById('pwd').value==='Valentine1900'){
+   document.getElementById('adminPanel').classList.remove('hidden');
+   alert('Accès MJ autorisé');
+ } else alert('Accès refusé');
+}
+function addCase(){
+ let t=document.getElementById('titre').value;
+ let d=document.getElementById('desc').value;
+ let div=document.createElement('div');
+ div.className='panel';
+ div.innerHTML='<h3>'+t+'</h3><p>'+d+'</p>';
+ document.getElementById('caseList').appendChild(div);
+}
+</script>
+</body>
+</html>
